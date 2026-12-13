@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Secrets
+.env
+.streamlit/secrets.toml
+
+# Large datasets
+data/
+reports/
+
+# Backups
+app_backup.py
+app_v2_backup.py
+
+# Temporary files
+threshold
+1)

@@ -1,0 +1,97 @@
+{
+    "project": "US Flight Delay Prediction System",
+    "training_years": [
+        2022,
+        2023,
+        2024
+    ],
+    "training_rows": 20240662,
+    "batch_size": 100000,
+    "preprocessing_artifact": "C:\\Users\\Admin\\Documents\\Flight-Delay-Prediction\\models\\preprocessing_artifacts.joblib",
+    "categorical_features": [
+        "Reporting_Airline",
+        "Origin",
+        "Dest"
+    ],
+    "pre_numeric_features": [
+        "CRSElapsedTime",
+        "Distance",
+        "DayofMonth",
+        "CRSDepTime_sin",
+        "CRSDepTime_cos",
+        "CRSArrTime_sin",
+        "CRSArrTime_cos",
+        "Month_sin",
+        "Month_cos",
+        "DayOfWeek_sin",
+        "DayOfWeek_cos"
+    ],
+    "post_numeric_features": [
+        "CRSElapsedTime",
+        "Distance",
+        "DayofMonth",
+        "CRSDepTime_sin",
+        "CRSDepTime_cos",
+        "CRSArrTime_sin",
+        "CRSArrTime_cos",
+        "Month_sin",
+        "Month_cos",
+        "DayOfWeek_sin",
+        "DayOfWeek_cos",
+        "DepDelay",
+        "TaxiOut",
+        "DepTime_sin",
+        "DepTime_cos",
+        "WheelsOff_sin",
+        "WheelsOff_cos"
+    ],
+    "encoder_features": 772,
+    "pre_feature_count": 783,
+    "post_feature_count": 789,
+    "class_counts": {
+        "not_delayed": 16027199,
+        "delayed": 4213463
+    },
+    "pre_classifier_class_weights": {
+        "0": 0.6314472666122134,
+        "1": 2.4019033749673366
+    },
+    "models": {
+        "pre_classifier": {
+            "algorithm": "SGDClassifier",
+            "loss": "log_loss",
+            "alpha": 0.001,
+            "average": true,
+            "random_state": 42,
+            "sample_weighting": "balanced",
+            "provisional_threshold": 0.51
+        },
+        "post_classifier": {
+            "algorithm": "SGDClassifier",
+            "loss": "log_loss",
+            "alpha": 0.0001,
+            "average": true,
+            "random_state": 42,
+            "sample_weighting": "none",
+            "provisional_threshold": 0.5
+        },
+        "pre_regressor": {
+            "algorithm": "SGDRegressor",
+            "loss": "huber",
+            "epsilon": 1.35,
+            "alpha": 0.0001,
+            "average": true,
+            "random_state": 42
+        },
+        "post_regressor": {
+            "algorithm": "SGDRegressor",
+            "loss": "huber",
+            "epsilon": 1.35,
+            "alpha": 0.0001,
+            "average": true,
+            "random_state": 42
+        }
+    },
+    "test_year": 2025,
+    "test_year_used_for_training": false
+}
