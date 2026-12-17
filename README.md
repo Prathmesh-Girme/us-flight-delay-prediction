@@ -1,244 +1,107 @@
-\# US Flight Delay Prediction System
+# ✈️ US Flight Delay Prediction System
 
+An end-to-end machine learning project that predicts flight arrival delays using historical US airline data from the **Bureau of Transportation Statistics (BTS)**.
 
+## 📌 Overview
 
-An end-to-end Machine Learning project that predicts flight arrival delays using historical US airline operational data published by the \*\*Bureau of Transportation Statistics (BTS)\*\*.
+The system predicts delays at two stages:
 
-
-
-The project implements two prediction stages:
-
-\- \*\*Pre-Departure Prediction:\*\* Estimates the likelihood of an arrival delay before the flight departs, using scheduled flight information.
-
-\- \*\*Post-Departure Prediction:\*\* Updates the prediction immediately after wheels-off, using actual departure and taxi-out information.
-
-
-
-\## Key Features
-
-
-
-\- Pre-departure and post-departure delay classification.
-
-\- Arrival delay regression in minutes.
-
-\- Historical flight data processing and feature engineering.
-
-\- Cyclical encoding of time-based features.
-
-\- Separate preprocessing pipelines for both prediction stages.
-
-\- Evaluation on unseen 2025 flight data.
-
-\- Interactive Streamlit web application.
-
-\- Model performance dashboard.
-
-
-
-\## Machine Learning Models
-
-
-
-| Prediction Stage | Task | Model |
-
+| Stage | When | Information Used |
 |---|---|---|
+| **Pre-Departure** | Before the flight departs | Scheduled flight information |
+| **Post-Departure** | Immediately after wheels-off | Actual departure and taxi-out information |
 
-| Pre-Departure | Classification | SGDClassifier |
+##  Key Features
 
-| Pre-Departure | Regression | SGDRegressor |
+- Arrival delay classification at both stages
+- Arrival delay regression (in minutes)
+- Feature engineering with cyclical encoding of time-based features
+- Separate preprocessing pipelines for each stage
+- Evaluation on unseen 2025 data
+- Interactive Streamlit app with a model performance dashboard
 
-| Post-Departure | Classification | SGDClassifier |
+## 🧠 Models
 
-| Post-Departure | Regression | SGDRegressor |
+| Task | Pre-Departure | Post-Departure |
+|---|---|---|
+| Classification | SGDClassifier | SGDClassifier |
+| Regression | SGDRegressor | SGDRegressor |
 
+## 📊 Dataset
 
+- **Source:** US BTS Reporting Carrier On-Time Performance
+- **Period:** January 2022 – December 2025
+- **Training data:** 2022–2024
+- **Test data:** 2025 (excluded from training)
 
-\## Dataset and Evaluation Strategy
+## 📈 Results (2025 Test Data)
 
-
-
-\- Data source: US BTS Reporting Carrier On-Time Performance.
-
-\- Historical period: January 2022 – December 2025.
-
-\- Training data: 2022–2024.
-
-\- Independent test data: 2025.
-
-
-
-The 2025 dataset was excluded from model training and used for final evaluation.
-
-
-
-\## Final Test Results (2025)
-
-
-
-\### Classification
-
-
+### Classification
 
 | Metric | Pre-Departure | Post-Departure |
-
 |---|---:|---:|
-
 | Accuracy | 58.31% | 93.41% |
-
 | Precision | 29.95% | 83.58% |
-
 | Recall | 64.88% | 87.71% |
-
 | F1 Score | 40.98% | 85.60% |
-
 | ROC-AUC | 0.639 | 0.963 |
 
-
-
-\### Regression
-
-
+### Regression
 
 | Metric | Pre-Departure | Post-Departure |
-
 |---|---:|---:|
-
 | MAE | 25.13 min | 7.55 min |
-
 | RMSE | 60.56 min | 11.25 min |
-
 | R² | -0.028 | 0.965 |
 
+> **Note:** Pre-departure regression is weak and needs improvement. Post-departure regression performs substantially better.
 
+## 🛠️ Tech Stack
 
-\*\*Note:\*\* Pre-departure regression performance is weak and requires further improvement. Post-departure regression performs substantially better. These results reflect historical test data, not guaranteed real-world prediction accuracy.
+- **Language:** Python
+- **Data and ML:** Pandas, NumPy, SciPy, Scikit-learn, Joblib
+- **Web app:** Streamlit
+- **Version control:** Git, GitHub
 
-
-
-\## Technology Stack
-
-
-
-\- Python
-
-\- Pandas and NumPy
-
-\- Scikit-learn
-
-\- SciPy
-
-\- Joblib
-
-\- Streamlit
-
-\- Git and GitHub
-
-
-
-\## Run Locally
-
-
-
-Clone the repository:
-
-
+## 🚀 Getting Started
 
 ```bash
-
-git clone YOUR\_GITHUB\_REPOSITORY\_URL
-
+# Clone the repository
+git clone YOUR_GITHUB_REPOSITORY_URL
 cd Flight-Delay-Prediction
 
-```
-
-
-
-Install dependencies:
-
-
-
-```bash
-
+# Install dependencies
 pip install -r requirements.txt
 
-```
-
-
-
-Start the application:
-
-
-
-```bash
-
+# Run the app
 streamlit run app.py
-
 ```
 
-
-
-\## Project Structure
-
-
+## 📁 Project Structure
 
 ```text
-
 Flight-Delay-Prediction/
-
-│
-
 ├── app.py
-
 ├── requirements.txt
-
 ├── .gitignore
-
 ├── README.md
-
-│
-
 ├── models/
-
-│   ├── preprocessing\_artifacts.joblib
-
-│   └── final\_2022\_2024/
-
-│       ├── final\_pre\_departure\_classifier.joblib
-
-│       ├── final\_pre\_departure\_regressor.joblib
-
-│       ├── final\_post\_departure\_classifier.joblib
-
-│       ├── final\_post\_departure\_regressor.joblib
-
-│       └── final\_model\_metadata.json
-
-│
-
+│   ├── preprocessing_artifacts.joblib
+│   └── final_2022_2024/
+│       ├── final_pre_departure_classifier.joblib
+│       ├── final_pre_departure_regressor.joblib
+│       ├── final_post_departure_classifier.joblib
+│       ├── final_post_departure_regressor.joblib
+│       └── final_model_metadata.json
 └── reports/
-
 ```
 
+## ⚠️ Limitations
 
+- Predictions rely on historical operational patterns.
+- The app is a demonstration and does not use live airline feeds.
+- Predictions are estimates, not guaranteed outcomes.
 
-\## Limitations
+## 👤 Author
 
-
-
-\- Predictions are based on historical operational patterns.
-
-\- Pre-departure regression requires further improvement.
-
-\- The application is a demonstration project and does not use live airline operational feeds.
-
-\- Predictions are estimates and should not be treated as guaranteed outcomes.
-
-
-
-\## Author
-
-
-
-Developed as an independent end-to-end machine learning project to explore flight operations analytics, predictive modelling, and interactive ML deployment.
-
+Developed as an independent end-to-end machine learning project exploring flight operations analytics, predictive modelling and interactive ML deployment.
